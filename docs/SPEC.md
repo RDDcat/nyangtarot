@@ -2,7 +2,7 @@
 
 A static (no backend) web app for networking events. People draw one **cat tarot card**, get a playful
 **"오늘의 네트워킹 검사표"** (networking check-up sheet), then go through a **deck of 10 icebreaking question
-cards** whose topic is decided by the drawn tarot card. Korean UI. Deployed to Vercel as a Vite static build.
+cards** whose topic is decided by the drawn tarot card. Korean UI. Deployed to Cloudflare Pages (nyangtarot.pages.dev) as a Vite static build.
 
 Audience: adults at meetups, workshops, team onboarding — strangers or new colleagues. It is shown either on
 each person's phone or on a facilitator's laptop/projector. Mobile-first (360–430px), must also look good at

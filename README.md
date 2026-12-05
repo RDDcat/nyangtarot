@@ -17,5 +17,19 @@ npm run validate   # 카드 콘텐츠 규칙 검사
 npm run art        # 일러스트를 qa-shots/art/*.png로 렌더링
 ```
 
-백엔드 없는 정적 사이트(Vite + React + TypeScript)로, `main` 브랜치에 push하면 Vercel에 자동 배포됩니다.
+백엔드 없는 정적 사이트(Vite + React + TypeScript)입니다.
+
+## 배포
+
+Cloudflare Pages 프로젝트 `nyangtarot` → https://nyangtarot.pages.dev (커스텀 도메인 없음).
+push 로 자동 배포되지 않으니 빌드 후 직접 올립니다 (castle `scripts/cf-pages.py`, 절차는 castle `docs/cf-pages-이전-절차.md`).
+
+```bash
+npm run build
+python C:/GIT/castle/scripts/cf-pages.py deploy dist nyangtarot
+python C:/GIT/castle/scripts/cf-pages.py check nyangtarot.pages.dev
+```
+
+- SPA 새로고침: `public/_redirects` (`/* /index.html 200`) 가 모든 하위 경로를 `index.html` 로 돌립니다.
+- OG·트위터 이미지 절대 주소는 `index.html` 의 `https://nyangtarot.pages.dev/` 입니다. 도메인이 바뀌면 함께 고칩니다.
 콘텐츠: `src/data/cards/*.ts` · 일러스트: `src/art/**` · 스펙: `docs/SPEC.md`
